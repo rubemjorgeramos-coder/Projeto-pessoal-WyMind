@@ -1,0 +1,547 @@
+
+/* =========================
+   1. CONFIGURAÇÕES GERAIS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #EEF4FF;
+    color: #111827;
+}
+
+
+/* =========================
+   2. CABEÇALHO
+========================= */
+
+.header {
+    width: 100%;
+    min-height: 75px;
+
+    background: #102066;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 15px 5%;
+    gap: 18px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+
+/* LOGÓTIPO */
+
+.logo a {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #5B9BFF;
+}
+
+
+/* MENU DE NAVEGAÇÃO */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+
+    padding-bottom: 5px;
+}
+
+.navigation a {
+    color: #FFFFFF;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    flex-shrink: 0;
+
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: #5B9BFF;
+}
+
+
+/* =========================
+   3. NAVEGAÇÃO COM :TARGET
+========================= */
+
+/* Esconde todas as páginas */
+
+#conteudo > .page {
+    display: none;
+}
+
+/* Mostra a página selecionada */
+
+#conteudo > .page:target {
+    display: block;
+}
+
+/* Mostra o início quando
+   nenhuma página foi selecionada */
+
+body:not(:has(#conteudo > .page:target))
+#conteudo > #inicio {
+    display: block;
+}
+
+
+/* =========================
+   4. ÁREA PRINCIPAL
+========================= */
+
+#conteudo {
+    min-height: 75vh;
+}
+
+
+/* =========================
+   5. RODAPÉ
+========================= */
+
+.footer {
+    background: #102066;
+    color: #FFFFFF;
+
+    text-align: center;
+    padding: 25px 15px;
+
+    font-size: 13px;
+}
+
+
+/* =========================
+   6. RESPONSIVIDADE
+========================= */
+
+@media (max-width: 600px) {
+
+    .header {
+        padding: 15px 5%;
+    }
+
+    .logo a {
+        font-size: 23px;
+    }
+
+    .navigation {
+        gap: 20px;
+    }
+
+}
+
+
+/* =========================
+   HOME - HERO
+========================= */
+
+.hero {
+    background: #FFFFFF;
+    text-align: center;
+    padding: 85px 7%;
+}
+
+.hero-label {
+    color: #1D5CFF;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    max-width: 850px;
+    margin: 22px auto;
+    color: #102066;
+    font-size: 42px;
+    line-height: 1.25;
+}
+
+.hero h1 span {
+    color: #1D5CFF;
+}
+
+.hero p {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #6B7280;
+    line-height: 1.8;
+}
+
+.hero-button {
+    display: inline-block;
+    background: #102066;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 15px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: #1D5CFF;
+}
+
+
+/* =========================
+   INTRODUÇÃO
+========================= */
+
+.introduction {
+    text-align: center;
+    padding: 60px 7%;
+}
+
+.introduction h2 {
+    color: #102066;
+    font-size: 27px;
+    margin-bottom: 18px;
+}
+
+.introduction p {
+    max-width: 700px;
+    margin: auto;
+    color: #6B7280;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   LINGUAGENS
+========================= */
+
+.languages {
+    padding: 55px 7%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading span {
+    color: #1D5CFF;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: #102066;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #6B7280;
+}
+
+
+/* CARTÕES */
+
+.language-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.language-card {
+    display: block;
+    background: #FFFFFF;
+    padding: 28px;
+    border: 1px solid #DCE8FF;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.language-card:hover {
+    transform: translateY(-5px);
+    border-color: #1D5CFF;
+    box-shadow: 0 8px 25px
+        rgba(16, 32, 102, 0.08);
+}
+
+.language-card h3 {
+    color: #102066;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.language-card p {
+    color: #6B7280;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.language-card span {
+    color: #1D5CFF;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   RESPONSIVIDADE
+========================= */
+
+@media (max-width: 700px) {
+
+    .hero {
+        padding: 65px 6%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .languages {
+        padding: 40px 6%;
+    }
+
+    .language-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+
+/* PÁGINAS INDIVIDUAIS DAS LINGUAGENS */
+
+.language-hero {
+    background: #FFFFFF;
+    padding: 75px 7%;
+    text-align: center;
+}
+
+.language-label {
+    color: #1D5CFF;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.language-hero h1 {
+    color: #102066;
+    font-size: 55px;
+    margin: 18px 0;
+}
+
+.language-hero p {
+    max-width: 650px;
+    margin: auto auto 25px;
+    color: #6B7280;
+    line-height: 1.8;
+}
+
+.back-button {
+    display: inline-block;
+    background: #102066;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 13px 23px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.back-button:hover {
+    background: #1D5CFF;
+}
+
+.language-content {
+    max-width: 1100px;
+    margin: auto;
+    padding: 55px 6%;
+}
+
+.content-block {
+    margin-bottom: 55px;
+}
+
+.content-block h2 {
+    color: #102066;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.content-block > p {
+    color: #6B7280;
+    line-height: 1.9;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.info-card {
+    background: #FFFFFF;
+    border: 1px solid #DCE8FF;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.info-card h3 {
+    color: #1D5CFF;
+    margin-bottom: 12px;
+}
+
+.info-card p {
+    color: #6B7280;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.code-example {
+    background: #101827;
+    color: #DCE8FF;
+    padding: 25px;
+    border-radius: 10px;
+    overflow-x: auto;
+    line-height: 1.8;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+    .language-hero {
+        padding: 55px 6%;
+    }
+
+    .language-hero h1 {
+        font-size: 43px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .language-content {
+        padding: 40px 6%;
+    }
+}
+
+
+
+/* RODAPÉ PROFISSIONAL */
+
+.footer {
+    background: #102066;
+    color: #FFFFFF;
+    padding: 60px 7% 20px;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.footer-brand {
+    max-width: 330px;
+}
+
+.footer-logo {
+    display: inline-block;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.footer-logo span {
+    color: #5B9BFF;
+}
+
+.footer-brand p,
+.footer-links p {
+    color: #DCE8FF;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.footer-links h3 {
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.footer-links a {
+    color: #DCE8FF;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: #5B9BFF;
+    transform: translateX(4px);
+}
+
+.footer-bottom {
+    max-width: 1250px;
+    margin: 45px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.2);
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: #DCE8FF;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 500px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}
